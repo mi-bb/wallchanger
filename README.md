@@ -59,9 +59,11 @@ be reached the present wallpaper stays and the daemon tries again a minute
 later. The page visible when settings are saved is the wallpaper source the
 daemon uses.
 
-<img src="other/wallchanger.png" alt="Screenshot 1" style="width: 517px;">
+<img src="other/wallchanger-scr-0.png" alt="Screenshot 1" style="width: 517px;">
 
-<img src="other/wallchanger_web.jpg" alt="Screenshot 2" style="width: 517px;">
+<img src="other/wallchanger-scr-1.png" alt="Screenshot 2" style="width: 517px;">
+
+<img src="other/wallchanger-scr-2.jpg" alt="Screenshot 2" style="width: 517px;">
 
 ## Requirements
 
