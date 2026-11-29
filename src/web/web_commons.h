@@ -1,5 +1,5 @@
 /**
- * @file  web_flickr.h
+ * @file  web_commons.h
  * @copyright Copyright (C) 2019-2026 Michał Bąbik
  *
  * This file is part of Wall Changer.
@@ -17,38 +17,19 @@
  * You should have received a copy of the GNU General Public License
  * along with Wall Changer.  If not, see <https://www.gnu.org/licenses/>.
  *
- * @brief  Settings for searching the Flickr website.
+ * @brief  Wikimedia Commons image search service.
  *
  * @author Michal Babik <michal.babik@protonmail.com>
  */
-#ifndef WEB_FLICKR_H
-#define WEB_FLICKR_H
+#ifndef WEB_COMMONS_H
+#define WEB_COMMONS_H
 
-#include "config.h"
-
-#ifdef HAVE_FLICKCURL
-
-#include "util/nstrings.h"
-#include "webwidget_struct.h"
+#include "web_provider.h"
 /*----------------------------------------------------------------------------*/
 /**
- * @brief  Search in Flickr database.
- *
- * @param[in,out] widget  WebWidget with widgets and search data
- * @param[in]     strings    N strings with API keys
- * @return        none
+ * @var   commons_provider
+ * @brief Wikimedia Commons image search service.
  */
-void flickr_search          (WebWidget      *widget,
-                             const NStrings *strings);
-/*----------------------------------------------------------------------------*/
-/**
- * @brief  Dialog with Flickr service settings.
- *
- * @param[in,out] strings  N strings to get and write API keys
- * @return        Dialog response
- */
-int  flickr_settings_dialog (NStrings       *strings);
+extern const WebProvider commons_provider;
 /*----------------------------------------------------------------------------*/
 #endif
-#endif
-

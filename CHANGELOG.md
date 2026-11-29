@@ -21,6 +21,63 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to
 [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [1.8.0] - 2026-11-29
+
+### Added
+
+- Wallpaper search in six sources whose terms allow use in a wallpaper
+  program: Wikimedia Commons, Openverse, Art Institute of Chicago, The
+  Metropolitan Museum of Art, NASA Image and Video Library and Smithsonian
+  Open Access. None of them requires an API key; Smithsonian searches use
+  the public `DEMO_KEY` until an own api.data.gov key is set.
+- Search options for Wikimedia Commons (minimum image size), Openverse
+  (licenses, aspect ratio, size) and Smithsonian (museum collection).
+- The search dialog shows the title and the license of an image, with a
+  link to the license text.
+- The source, author and license of every downloaded image are saved in
+  `~/.cache/wchanger/iinfo/<image file name>.json`.
+- Unit tests for the search services (`tests/test_web_parse.c`).
+- Remote live wallpaper mode: the daemon gets every wallpaper from Bing
+  image of the day, Wikimedia Commons picture of the day or a random
+  Wallhaven wallpaper (with optional keywords) instead of the wallpaper
+  list. Services are used in turn or randomly, following the "Random
+  wallpaper change" option; the image size fits the screen size saved by
+  `wchangercfg`. Images are cached in `~/.cache/wchanger/wallpapers`
+  (newest 100 kept) and an image already there is not downloaded again.
+  When no service can be reached the daemon keeps the present wallpaper
+  and retries after a minute instead of exiting.
+- "Local pictures" / "Remote live" pages in `wchangercfg`; the visible page
+  is the wallpaper source saved in the config (`Wallpaper source`).
+- Size, Open and Clear for the remote live wallpaper cache in "Other
+  settings".
+- Unit tests for the remote live services (`tests/test_live.c`).
+
+### Changed
+
+- Wallhaven search works without an API key; the key is only needed for
+  NSFW results.
+- Requests to search services identify the program with a `User-Agent`
+  header, follow redirects, and report HTTP error statuses.
+- Search queries are percent-encoded, so queries with non-ASCII letters
+  work.
+- When a results page can not be loaded, the list keeps the previous page
+  and the page number does not change.
+- A thumbnail missing on the server no longer opens an error dialog; the
+  image is left out of the results.
+- The "Save settings", "Other settings", "About" and "Exit" buttons and the
+  daemon control moved to a new section at the bottom of the main window,
+  so they are reachable from both wallpaper source pages.
+- `wchangerd` now links libcurl.
+- Network requests time out when the connection can not be made in 20
+  seconds or stalls for a minute, instead of waiting forever.
+
+### Removed
+
+- Flickr wallpaper search, together with the `WITH_FLICKR` CMake option and
+  the optional flickcurl and libxml2 dependencies.
+- Pixabay wallpaper search.
+- Wallpaper Abyss wallpaper search.
+
 ## [1.7.3] - 2026-11-08
 
 ### Added

@@ -12,6 +12,7 @@
 - [About](#about)
 - [Requirements](#requirements)
 - [Installation and running](#installation-and-running)
+  - [Installing from release packages](#installing-from-release-packages)
   - [Building with CMake](#building-with-cmake)
 - [License](#license)
 
@@ -25,14 +26,45 @@ The program works on GNU/Linux and FreeBSD.
 
 ### Supported wallpaper search pages:
 
- - Pixabay
  - wallhaven.cc
- - Wallpaper Abyss
- - Flickr (optional, needs flickcurl)
+ - Wikimedia Commons
+ - Openverse
+ - Art Institute of Chicago
+ - The Metropolitan Museum of Art
+ - NASA Image and Video Library
+ - Smithsonian Open Access
 
-<img src="other/wallchanger.png" alt="Screenshot 1" style="width: 517px;">
+None of them needs an API key. A Wallhaven key is only used for NSFW
+results, and Smithsonian searches use a shared demo key with a low request
+limit until you set your own free [api.data.gov](https://api.data.gov/signup/)
+key in the service settings.
 
-<img src="other/wallchanger_web.jpg" alt="Screenshot 2" style="width: 517px;">
+The author, license and source page of every downloaded image are saved in
+`~/.cache/wchanger/iinfo/<image file name>.json`.
+
+### Remote live wallpapers
+
+Instead of a list of chosen images, the "Remote live" page lets the daemon
+get every wallpaper from online services by itself:
+
+ - Bing image of the day
+ - Wikimedia Commons picture of the day
+ - Wallhaven random wallpaper, optionally narrowed with keywords
+
+With "Random wallpaper change" every change uses a randomly chosen service,
+without it the selected services are used one after another. The image size
+is chosen for the screen size, which the configuration window detects and
+saves. Downloaded images are kept in `~/.cache/wchanger/wallpapers` (the 100
+newest), so an image of the day is downloaded only once. When no service can
+be reached the present wallpaper stays and the daemon tries again a minute
+later. The page visible when settings are saved is the wallpaper source the
+daemon uses.
+
+<img src="other/wallchanger-scr-0.png" alt="Screenshot 1" style="width: 517px;">
+
+<img src="other/wallchanger-scr-1.png" alt="Screenshot 2" style="width: 517px;">
+
+<img src="other/wallchanger-scr-2.jpg" alt="Screenshot 2" style="width: 517px;">
 
 ## Requirements
 
@@ -41,14 +73,50 @@ The program works on GNU/Linux and FreeBSD.
 - GTK+ 3 (>= 3.22)
 - json-c (>= 0.12.1)
 - libcurl (>= 7.68.0)
-- Optional: flickcurl (>= 1.24) for Flickr search. It is used when found;
-  pass `-DWITH_FLICKR=OFF` to CMake to build without it.
 
 To build the program, CMake (>= 3.22) and [Ninja](https://ninja-build.org/)
 are required. The bundled presets use Ninja as the generator; without
 presets, any CMake generator works.
 
 ## Installation and running
+
+### Installing from release packages
+
+Every [release](https://github.com/mi-bb/wallchanger/releases/) comes with
+prebuilt `.deb` and `.rpm` packages for x86-64 and ARM64. Download the one
+for your system and architecture from the release's Assets list, then
+install it with the system package manager, which also pulls in the
+required libraries (GTK+ 3, json-c, libcurl).
+
+Debian and Ubuntu (built on Ubuntu 24.04, for Ubuntu 24.04+ and
+Debian 13+):
+
+```
+sudo apt install ./wallchanger_1.8.0_amd64.deb      # x86-64
+sudo apt install ./wallchanger_1.8.0_arm64.deb      # ARM64
+```
+
+Fedora and other RPM-based distributions (built on the current Fedora
+release):
+
+```
+sudo dnf install ./wallchanger-1.8.0-1.x86_64.rpm    # x86-64
+sudo dnf install ./wallchanger-1.8.0-1.aarch64.rpm   # ARM64
+```
+
+Replace `1.8.0` with the version you downloaded. The `./` prefix makes
+`apt`/`dnf` install the local file rather than look the name up in the
+repositories. The packages recommend `feh`, the default wallpaper-set
+command; install it too unless your desktop sets the wallpaper another way.
+
+To remove the program:
+
+```
+sudo apt remove wallchanger      # Debian/Ubuntu
+sudo dnf remove wallchanger      # Fedora
+```
+
+The packages install to `/usr`, the same as the `release` preset below.
 
 ### Building with CMake
 
